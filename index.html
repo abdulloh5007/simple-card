@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Neon Dev Card</title>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<style>
+:root {
+  --neon-primary: #00f3ff;
+  --neon-secondary: #ff00ff;
+  --neon-glow: 0 0 20px var(--neon-primary), 0 0 40px var(--neon-primary), 0 0 60px var(--neon-primary);
+  --bg-dark: #0a0a0a;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg-dark);
+  font-family: 'SF Pro Display', system-ui, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  overflow: hidden;
+  color: white;
+}
+
+/* 💫 Контейнер карточки */
+.card-container {
+  position: relative;
+  width: 360px;
+  height: 480px;
+  perspective: 1000px;
+}
+
+.neon-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  background: linear-gradient(135deg, 
+             rgba(0, 243, 255, 0.1) 0%, 
+             rgba(255, 0, 255, 0.05) 100%);
+  backdrop-filter: blur(15px);
+  border: 1px solid var(--neon-primary);
+  box-shadow: var(--neon-glow),
+              inset 0 0 50px rgba(0, 243, 255, 0.1);
+  transform-style: preserve-3d;
+  transition: all 0.3s ease;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+/* Слои параллакса */
+.parallax-layer {
+  position: absolute;
+  width: 120%;
+  height: 120%;
+  top: -10%;
+  left: -10%;
+  transition: transform 0.1s ease-out;
+  pointer-events: none;
+}
+
+.layer-1 {
+  background: radial-gradient(circle at 30% 30%, 
+             rgba(0, 243, 255, 0.2) 0%, 
+             transparent 50%);
+  z-index: 1;
+}
+
+.layer-2 {
+  background: radial-gradient(circle at 70% 70%, 
+             rgba(255, 0, 255, 0.15) 0%, 
+             transparent 50%);
+  z-index: 2;
+}
+
+/* Сетка */
+.grid-pattern {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    linear-gradient(rgba(0, 243, 255, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 243, 255, 0.1) 1px, transparent 1px);
+  background-size: 30px 30px;
+  z-index: 3;
+  opacity: 0.3;
+}
+
+/* Контент карточки */
+.card-content {
+  position: relative;
+  z-index: 4;
+  padding: 40px 30px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transform: translateZ(50px);
+  text-align: center;
+}
+
+/* Аватар */
+.avatar-container {
+  position: relative;
+  margin-bottom: 25px;
+}
+
+.avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 3px solid var(--neon-primary);
+  padding: 4px;
+  background: rgba(0, 243, 255, 0.1);
+  box-shadow: 0 0 30px var(--neon-primary);
+  transition: all 0.3s ease;
+}
+
+.status-dot {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  width: 20px;
+  height: 20px;
+  background: #00ff88;
+  border: 3px solid #0a0a0a;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #00ff88;
+}
+
+/* Информация */
+.name {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  background: linear-gradient(45deg, var(--neon-primary), var(--neon-secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+}
+
+.title {
+  font-size: 16px;
+  opacity: 0.9;
+  margin-bottom: 5px;
+  color: var(--neon-primary);
+}
+
+.experience {
+  font-size: 14px;
+  opacity: 0.7;
+  margin-bottom: 30px;
+}
+
+/* Социальные сети */
+.social-links {
+  display: flex;
+  gap: 20px;
+  margin: 25px 0;
+}
+
+.social-link {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: rgba(0, 243, 255, 0.1);
+  border: 2px solid var(--neon-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--neon-primary);
+  text-decoration: none;
+  font-size: 20px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.social-link::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.5s;
+}
+
+.social-link:hover::before {
+  left: 100%;
+}
+
+.social-link:hover {
+  background: var(--neon-primary);
+  color: #0a0a0a;
+  box-shadow: 0 0 20px var(--neon-primary);
+  transform: translateY(-3px);
+}
+
+/* Эффект жидкого стекла */
+.glass-effect {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(circle, 
+             rgba(0, 243, 255, 0.3) 0%, 
+             rgba(255, 0, 255, 0.1) 50%, 
+             transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(20px);
+  z-index: 2;
+  transition: all 0.5s cubic-bezier(0.3, 1.2, 0.3, 1);
+  mix-blend-mode: overlay;
+}
+
+/* Анимации */
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(180deg); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+.floating-element {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  background: radial-gradient(circle, var(--neon-primary), transparent);
+  border-radius: 50%;
+  filter: blur(30px);
+  animation: float 8s ease-in-out infinite, pulse 4s ease-in-out infinite;
+  z-index: 0;
+}
+
+.floating-element:nth-child(1) {
+  top: 10%;
+  left: 10%;
+  animation-delay: 0s;
+}
+
+.floating-element:nth-child(2) {
+  bottom: 10%;
+  right: 10%;
+  animation-delay: -2s;
+  background: radial-gradient(circle, var(--neon-secondary), transparent);
+}
+
+/* Палитра цветов */
+.color-palette {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 10;
+}
+
+.color-option {
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid rgba(255,255,255,0.5);
+  transition: all 0.3s ease;
+  box-shadow: 0 0 10px rgba(0,0,0,0.5);
+}
+
+.color-option:hover {
+  transform: scale(1.2);
+  box-shadow: 0 0 15px currentColor;
+}
+
+.color-cyan { background: #00f3ff; }
+.color-pink { background: #ff00ff; }
+.color-green { background: #00ff88; }
+.color-yellow { background: #ffff00; }
+
+/* Контактная кнопка */
+.contact-btn {
+  background: rgba(0, 243, 255, 0.1);
+  border: 2px solid var(--neon-primary);
+  color: var(--neon-primary);
+  padding: 12px 30px;
+  border-radius: 25px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.contact-btn:hover {
+  background: var(--neon-primary);
+  color: #0a0a0a;
+  box-shadow: 0 0 25px var(--neon-primary);
+  transform: translateY(-2px);
+}
+</style>
+</head>
+
+<body>
+<div class="card-container">
+  <div class="neon-card" id="neonCard">
+    <!-- Плавающие элементы -->
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+    
+    <!-- Слои параллакса -->
+    <div class="parallax-layer layer-1" id="layer1"></div>
+    <div class="parallax-layer layer-2" id="layer2"></div>
+    
+    <!-- Сетка -->
+    <div class="grid-pattern"></div>
+    
+    <!-- Эффект жидкого стекла -->
+    <div class="glass-effect" id="glassEffect"></div>
+    
+    <!-- Палитра цветов -->
+    <div class="color-palette">
+      <div class="color-option color-cyan" data-color="#00f3ff"></div>
+      <div class="color-option color-pink" data-color="#ff00ff"></div>
+      <div class="color-option color-green" data-color="#00ff88"></div>
+      <div class="color-option color-yellow" data-color="#ffff00"></div>
+    </div>
+    
+    <!-- Контент -->
+    <div class="card-content">
+      <div class="avatar-container">
+        <img src="https://abdulloh5007.github.io/abdulloh5007/abdulloh.jpeg" alt="Avatar" class="avatar">
+        <div class="status-dot"></div>
+      </div>
+      
+      <h1 class="name">Abdulloh Ergashev</h1>
+      <p class="title">Web Developer</p>
+      <p class="experience">3+ года опыта в веб-разработке</p>
+      
+      <div class="social-links">
+        <a href="https://t.me/x_baxodirovic" class="social-link">
+          <i class="fab fa-telegram"></i>
+        </a>
+        <a href="https://github.com/abdulloh5007" class="social-link">
+          <i class="fab fa-github"></i>
+        </a>
+        <a href="https://www.instagram.com/_baxodirovc/" class="social-link">
+          <i class="fab fa-instagram"></i>
+        </a>
+      </div>
+      
+      <button class="contact-btn">
+        Связаться со мной
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+const card = document.getElementById('neonCard');
+const glassEffect = document.getElementById('glassEffect');
+const layer1 = document.getElementById('layer1');
+const layer2 = document.getElementById('layer2');
+const colorOptions = document.querySelectorAll('.color-option');
+
+let mouseX = 0;
+let mouseY = 0;
+let targetX = 0;
+let targetY = 0;
+let currentX = 0;
+let currentY = 0;
+
+// Функция смены цвета неона
+function changeNeonColor(color) {
+  const root = document.documentElement;
+  root.style.setProperty('--neon-primary', color);
+  
+  // Обновляем градиенты для разных цветов
+  if (color === '#ff00ff') {
+    root.style.setProperty('--neon-secondary', '#00f3ff');
+  } else if (color === '#00ff88') {
+    root.style.setProperty('--neon-secondary', '#ff0080');
+  } else if (color === '#ffff00') {
+    root.style.setProperty('--neon-secondary', '#ff6600');
+  } else {
+    root.style.setProperty('--neon-secondary', '#ff00ff');
+  }
+  
+  // Обновляем неоновое свечение
+  card.style.boxShadow = `
+    0 0 20px ${color},
+    0 0 40px ${color}, 
+    0 0 60px ${color},
+    inset 0 0 50px ${color}20
+  `;
+  
+  // Обновляем градиент фона
+  card.style.background = `linear-gradient(135deg, 
+    ${color}20 0%, 
+    ${color}10 100%)`;
+  
+  // Обновляем бордер
+  card.style.borderColor = color;
+  
+  // Обновляем аватар
+  const avatar = document.querySelector('.avatar');
+  avatar.style.borderColor = color;
+  avatar.style.boxShadow = `0 0 30px ${color}`;
+}
+
+// Обновление позиции эффекта при hover
+function updateEffectPosition(x, y) {
+  const cardRect = card.getBoundingClientRect();
+  const relX = ((x - cardRect.left) / cardRect.width) * 100;
+  const relY = ((y - cardRect.top) / cardRect.height) * 100;
+  
+  targetX = relX;
+  targetY = relY;
+  
+  // Параллакс для слоев
+  const parallaxX1 = (relX - 50) * 0.02;
+  const parallaxY1 = (relY - 50) * 0.02;
+  const parallaxX2 = (relX - 50) * 0.04;
+  const parallaxY2 = (relY - 50) * 0.04;
+  
+  layer1.style.transform = `translate(${parallaxX1}%, ${parallaxY1}%)`;
+  layer2.style.transform = `translate(${parallaxX2}%, ${parallaxY2}%)`;
+  
+  // 3D вращение карточки
+  const rotateY = (relX - 50) * 0.3;
+  const rotateX = (50 - relY) * 0.3;
+  
+  card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+}
+
+// Плавная анимация
+function animate() {
+  currentX += (targetX - currentX) * 0.1;
+  currentY += (targetY - currentY) * 0.1;
+  
+  glassEffect.style.left = `${currentX}%`;
+  glassEffect.style.top = `${currentY}%`;
+  
+  requestAnimationFrame(animate);
+}
+animate();
+
+// Обработчики событий для hover
+card.addEventListener('mouseenter', (e) => {
+  card.style.transition = 'transform 0.1s ease-out';
+});
+
+card.addEventListener('mousemove', (e) => {
+  updateEffectPosition(e.clientX, e.clientY);
+});
+
+card.addEventListener('mouseleave', () => {
+  card.style.transition = 'all 0.5s ease';
+  
+  // Плавный возврат к исходному состоянию
+  targetX = 50;
+  targetY = 50;
+  card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale3d(1, 1, 1)';
+  layer1.style.transform = 'translate(0, 0)';
+  layer2.style.transform = 'translate(0, 0)';
+});
+
+// Обработчики для смены цвета
+colorOptions.forEach(option => {
+  option.addEventListener('click', () => {
+    const color = option.getAttribute('data-color');
+    changeNeonColor(color);
+  });
+});
+
+// Инициализация
+window.addEventListener('load', () => {
+  targetX = 50;
+  targetY = 50;
+  currentX = 50;
+  currentY = 50;
+  glassEffect.style.left = '50%';
+  glassEffect.style.top = '50%';
+});
+
+// Анимация для кнопки контакта
+const contactBtn = document.querySelector('.contact-btn');
+contactBtn.addEventListener('click', () => {
+  contactBtn.style.transform = 'scale(0.95)';
+  setTimeout(() => {
+    contactBtn.style.transform = '';
+  }, 150);
+  
+  // Имитация отправки сообщения
+  alert('Свяжитесь со мной через социальные сети!');
+});
+</script>
+</body>
+</html>
